@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Gestión de Reparaciones</h1>
+
+{% for status, vehicles in status_groups.items() %}
+    {% if vehicles %}
+        <h2>{{ status }} ({{ vehicles|length }})</h2>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Placa</th>
+                    <th>Marca/Modelo</th>
+                    <th>Cliente</th>
+                    <th>Acción</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for v in vehicles %}
+                <tr>
+                    <td>{{ v.vehicle_id }}</td>
+                    <td>{{ v.license_plate }}</td>
+                    <td>{{ v.make }} {{ v.model }}</td>
+                    <td>{{ v.client_name }}</td>
+                    <td>
+                        <form method="post" action="{{ url_for('repairs') }}" style="display:inline">
+                            <input type="hidden" name="vehicle_id" value="{{ v.vehicle_id }}">
+                            {% if status == 'INGRESADO' %}
+                                <button class="btn" type="submit" name="action" value="start">Iniciar Reparación</button>
+                            {% elif status == 'EN_REPARACION' %}
+                                <button class="btn" type="submit" name="action" value="finish">Marcar LISTO</button>
+                            {% elif status == 'LISTO' %}
+                                <button class="btn" type="submit" name="action" value="deliver">Entregar Vehículo</button>
+                            {% endif %}
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+{% endfor %}
+
+<h2>Iniciar Nueva Reparación (Si no usas la tabla de arriba)</h2>
+<form method="post" class="form" style="max-width:520px">
+    <input type="hidden" name="action" value="start">
+    <label>Seleccionar Vehículo (Estado INGRESADO)
+        <select name="vehicle_id" required>
+            {% for v in vehicles_to_start %}
+            <option value="{{ v.vehicle_id }}">[{{ v.vehicle_id }}] {{ v.license_plate }} - {{ v.make }} {{ v.model }}</option>
+            {% endfor %}
+        </select>
+    </label>
+    <button class="btn" type="submit">Iniciar Reparación</button>
+</form>
+{% endblock %}

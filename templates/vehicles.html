@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Vehículos en el Historial</h1>
+
+<form method="get" class="form" style="max-width:520px">
+<label>Buscar (Placa, Marca o Modelo)
+<input type="text" name="q" value="{{ q }}">
+</label>
+<button class="btn" type="submit">Buscar</button>
+<a class="btn" href="{{ url_for('vehicles') }}">Limpiar</a>
+</form>
+
+<table class="table">
+<thead>
+<tr><th>ID</th><th>Placa</th><th>Marca/Modelo</th><th>Año</th><th>Cliente</th><th>Estado</th></tr>
+</thead>
+<tbody>
+{% for v in vehicles %}
+<tr>
+<td>{{ v.vehicle_id }}</td>
+<td>{{ v.license_plate }}</td>
+<td>{{ v.make }} {{ v.model }}</td>
+<td>{{ v.year }}</td>
+<td>{{ v.client_name }}</td>
+<td><strong>{{ v.status }}</strong></td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+
+<h2>Registrar Vehículo (Ingreso a Taller)</h2>
+<form method="post" class="form" style="max-width:420px">
+<label>Placa <input name="license_plate" required></label>
+<label>Marca <input name="make" required></label>
+<label>Modelo <input name="model" required></label>
+<label>Año <input name="year" type="number" min="1900" required></label>
+<label>Cliente Dueño
+    <select name="client_id" required>
+        {% for c in clients %}
+        <option value="{{ c.client_id }}">[{{ c.client_id }}] {{ c.name }} ({{ c.phone }})</option>
+        {% endfor %}
+    </select>
+</label>
+<button class="btn" type="submit">Registrar</button>
+</form>
+{% endblock %}

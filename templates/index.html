@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Panel de Control del Taller</h1>
+<p>Sistema de gestión simple con POO.</p>
+
+<div class="cards">
+  <div class="card"><h3>Total Vehículos</h3><p class="kpi">{{ totals.vehicles }}</p></div>
+  <div class="card"><h3>Total Clientes</h3><p class="kpi">{{ totals.clients }}</p></div>
+  <div class="card"><h3>Pendientes (Ingresados)</h3><p class="kpi">{{ totals.pending }}</p></div>
+  <div class="card"><h3>En Reparación</h3><p class="kpi">{{ totals.in_repair }}</p></div>
+</div>
+
+<section class="explain">
+  <h2>Estructura POO Sólida</h2>
+  <ul>
+    <li><strong>Clases de Datos (`models.py`):</strong> <code>Client</code>, <code>Vehicle</code>.</li>
+    <li><strong>Clase de Lógica (`garage.py`):</strong> <code>Garage</code> (control de estado, registro).</li>
+    <li><strong>Separación Clara:</strong> <code>Garage</code> es el único que interactúa con las listas de datos, haciendo fácil el cambio a una DB (SQL) sin tocar las rutas de Flask.</li>
+  </ul>
+</section>
+{% endblock %}
